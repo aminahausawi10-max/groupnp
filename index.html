@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Unity Group Portal — Community App, Directory &amp; Live Meetings</title>
+  <meta name="description" content="Unity Group Membership Registration, Member Directory, Private Admin Messaging &amp; Live Group Video Meetings.">
+  <meta name="theme-color" content="#063b2b">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Unity Group">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/png" href="assets/icons/icon-192.png">
+  <link rel="apple-touch-icon" href="assets/icons/icon-192.png">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+
+  <!-- =========================================================
+       STAGE 1: MANDATORY PWA INSTALLATION WELCOME SCREEN
+       ========================================================= -->
+  <section id="pwa-gate-screen" class="pwa-gate-wrap hidden">
+    <div class="pwa-gate-card glass-strong fade-up">
+      <img src="assets/icons/logo.svg" alt="Unity Group Logo" class="brand-logo-lg">
+      <span class="badge badge-gold" style="margin-bottom:10px;">Official Community App</span>
+      <h1>Unity Group Portal</h1>
+      <p class="pwa-subtitle">Membership • Community Directory • Admin Chat • Live Video Meetings</p>
+
+      <div class="pwa-notice-box">
+        <strong>Installation Required First:</strong> To protect member privacy and enable real-time meeting calls, instant notifications, and full mobile app performance, please install the <strong>Unity Group App</strong> on your device before accessing Registration, Sign In, or your Member Dashboard.
+      </div>
+
+      <div class="pwa-feature-pills">
+        <div class="pwa-pill"><span>🪪</span> Unique Member ID &amp; Card</div>
+        <div class="pwa-pill"><span>👥</span> Live Member Directory</div>
+        <div class="pwa-pill"><span>💬</span> Direct Admin Messaging</div>
+        <div class="pwa-pill"><span>🎥</span> Zoom-Style Group Video</div>
+      </div>
+
+      <button type="button" id="btn-install-pwa" class="btn btn-gold pwa-install-btn">
+        <span>⬇</span> INSTALL APP
+      </button>
+
+      <div id="pwa-manual-instructions" class="pwa-steps-box hidden">
+        <h3 id="pwa-steps-title">How to Install Unity Group</h3>
+        <ol class="pwa-steps-list" id="pwa-steps-list"></ol>
+        <button type="button" id="btn-verify-pwa" class="btn btn-emerald btn-block" style="margin-top:14px;">
+          ✓ I Have Installed &amp; Opened the App — Verify
+        </button>
+      </div>
+
+      <div class="pwa-status-line">
+        <span class="online-dot"></span>
+        <span id="pwa-sw-status">Initializing Progressive Web App…</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       STAGE 2: MEMBER REGISTRATION & SIGN IN (POST-INSTALL ONLY)
+       ========================================================= -->
+  <section id="auth-screen" class="auth-wrap hidden">
+    <div id="auth-card-box" class="auth-card glass-strong fade-up">
+      <div class="auth-header">
+        <img src="assets/icons/logo.svg" alt="Unity Group">
+        <div>
+          <h1 style="font-size:1.35rem;font-weight:800;">Unity Group Portal</h1>
+          <p style="font-size:0.82rem;color:var(--gold-light);">Membership Registration &amp; Verification System</p>
+        </div>
+        <span class="badge badge-emerald" style="margin-left:auto;">✓ App Installed</span>
+      </div>
+
+      <div class="auth-tabs">
+        <button type="button" class="auth-tab active" id="tab-btn-login">Sign In</button>
+        <button type="button" class="auth-tab" id="tab-btn-register">Create an Account</button>
+      </div>
+
+      <!-- SIGN IN FORM -->
+      <form id="login-form" class="form-grid">
+        <div class="form-group full">
+          <label for="login-identifier">Email Address, Phone Number, or Unity Group Member ID <span class="req">*</span></label>
+          <input type="text" id="login-identifier" class="input" placeholder="e.g. musa@example.com or UG-2026-48291" required autocomplete="username">
+        </div>
+        <div class="form-group full">
+          <label for="login-password">Password <span class="req">*</span></label>
+          <input type="password" id="login-password" class="input" placeholder="Enter your password" required autocomplete="current-password">
+        </div>
+        <div class="form-group full" style="margin-top:6px;">
+          <button type="submit" class="btn btn-gold btn-lg btn-block" id="btn-login-submit">Sign In to Member Portal</button>
+        </div>
+        <div class="form-group full" style="text-align:center;margin-top:6px;">
+          <p style="font-size:0.84rem;color:var(--text-muted);">
+            New to Unity Group? <a href="#" id="link-switch-register">Create an Account &amp; Get Your Member ID</a>
+          </p>
+          <p style="font-size:0.8rem;color:var(--text-muted);margin-top:8px;">
+            Administrator? <a href="admin.html">Open Secure Admin Portal →</a>
+          </p>
+        </div>
+      </form>
+
+      <!-- REGISTRATION FORM (PRESERVES ORIGINAL ENGLISH / HAUSA UNITY GROUP FIELDS) -->
+      <form id="register-form" class="form-grid hidden">
+        <div class="form-group full">
+          <div class="pwa-notice-box" style="margin:0 0 4px;">
+            <strong>Join Our Group Today:</strong> Fill out the form below (<em>Cike wannan fom</em>) to create your Unity Group account. You will instantly receive your permanent unique <strong>Unity Group Member ID</strong> and access to the community portal.
+          </div>
+        </div>
+
+        <!-- Passport Photo -->
+        <div class="form-group full">
+          <label>Passport Photograph (<em>Ɗauki hoto ko zaɓi daga gallery</em>)</label>
+          <div class="photo-uploader">
+            <div class="photo-preview" id="reg-photo-preview">👤</div>
+            <div style="flex:1;display:flex;flex-direction:column;gap:8px;">
+              <div style="font-size:0.8rem;color:var(--text-secondary);">Take a clear photo with your camera or choose an image from your gallery.</div>
+              <div style="display:flex;flex-wrap:wrap;gap:8px;">
+                <label class="btn btn-sm btn-glass" style="cursor:pointer;">
+                  🖼️ Upload from Gallery
+                  <input type="file" id="reg-photo-file" accept="image/*" class="hidden">
+                </label>
+                <button type="button" class="btn btn-sm btn-gold" id="reg-btn-camera">📷 Take Picture (Camera)</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-divider">1. Personal Information (Bayanan Kai)</div>
+        <div class="form-group">
+          <label>Full Name (Cikakken Suna) <span class="req">*</span></label>
+          <input type="text" name="full_name" class="input" placeholder="e.g. Musa Ibrahim Bello" required>
+        </div>
+        <div class="form-group">
+          <label>Age (Shekaru) <span class="req">*</span></label>
+          <input type="number" name="age" class="input" min="13" max="120" placeholder="e.g. 28" required>
+        </div>
+        <div class="form-group">
+          <label>Phone Number (Lambar Waya) <span class="req">*</span></label>
+          <input type="tel" name="phone" class="input" placeholder="e.g. 0803 123 4567" required>
+        </div>
+        <div class="form-group">
+          <label>Email Address (Imel) <span class="req">*</span></label>
+          <input type="email" name="email" class="input" placeholder="e.g. musa@example.com" required>
+        </div>
+        <div class="form-group">
+          <label>Create Password (Kalmar Sirri) <span class="req">*</span></label>
+          <input type="password" name="password" class="input" minlength="6" placeholder="At least 6 characters" required autocomplete="new-password">
+        </div>
+        <div class="form-group">
+          <label>Confirm Password <span class="req">*</span></label>
+          <input type="password" name="confirm_password" class="input" minlength="6" placeholder="Re-enter password" required autocomplete="new-password">
+        </div>
+        <div class="form-group full">
+          <label>Next of Kin (Na Kusa) <span class="req">*</span></label>
+          <input type="text" name="next_of_kin" class="input" placeholder="Name &amp; Phone of Next of Kin" required>
+        </div>
+
+        <div class="section-divider">2. Origin &amp; Address (Asali da Adireshi)</div>
+        <div class="form-group">
+          <label>State of Origin (Jihar Asali) <span class="req">*</span></label>
+          <select name="state_of_origin" id="reg-state-select" class="input" required></select>
+        </div>
+        <div class="form-group">
+          <label>Local Government of Origin (Ƙaramar Hukuma) <span class="req">*</span></label>
+          <input type="text" name="lga_of_origin" class="input" placeholder="e.g. Nassarawa / Tarauni / Municipal" required>
+        </div>
+        <div class="form-group full">
+          <label>Residential / Permanent Address <span class="req">*</span></label>
+          <input type="text" name="permanent_address" class="input" placeholder="Full home address" required>
+        </div>
+        <div class="form-group full">
+          <label>Current Address (Adireshin Yanzu) <span class="req">*</span></label>
+          <input type="text" name="current_address" class="input" placeholder="Where you currently reside" required>
+        </div>
+
+        <div class="section-divider">3. Business &amp; Role (Sana'a da Matsayi)</div>
+        <div class="form-group">
+          <label>Nature of Business / Occupation <span class="req">*</span></label>
+          <input type="text" name="occupation" class="input" placeholder="e.g. Trading, Farming, Tech, Tailoring" required>
+        </div>
+        <div class="form-group">
+          <label>Title / Position (Optional)</label>
+          <input type="text" name="title_position" class="input" placeholder="e.g. Member, PRO, Treasurer, Secretary">
+        </div>
+
+        <div class="form-group full" style="margin-top:4px;">
+          <p style="font-size:0.8rem;color:var(--text-muted);margin-bottom:10px;">
+            By registering, you agree to abide by Unity Group's community rules and code of conduct.
+          </p>
+          <button type="submit" class="btn btn-emerald btn-lg btn-block" id="btn-register-submit">
+            ✓ Create Account &amp; Generate Member ID
+          </button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       STAGE 3: PERSONAL MEMBER DASHBOARD & COMMUNITY PORTAL
+       ========================================================= -->
+  <div id="member-app" class="app-shell hidden">
+    <!-- Desktop Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <img src="assets/icons/logo.svg" alt="Unity Group">
+        <div>
+          <h2>Unity Group</h2>
+          <span>Member Community App</span>
+        </div>
+      </div>
+
+      <nav class="nav-menu" id="sidebar-nav">
+        <button class="nav-item active" data-view="dashboard">🏠 Dashboard</button>
+        <button class="nav-item" data-view="directory">👥 Member Directory</button>
+        <button class="nav-item" data-view="messages">💬 Contact Admin <span class="nav-badge hidden" id="nav-badge-msg">0</span></button>
+        <button class="nav-item" data-view="meetings">🎥 Live Meetings <span class="nav-badge danger hidden" id="nav-badge-live">LIVE</span></button>
+        <button class="nav-item" data-view="idcard">🪪 My ID Card</button>
+        <button class="nav-item" data-view="notifications">🔔 Notifications <span class="nav-badge hidden" id="nav-badge-notif">0</span></button>
+        <button class="nav-item" data-view="profile">⚙️ Edit Profile</button>
+        <a class="nav-item hidden" id="nav-admin-link" href="admin.html" style="color:var(--gold-light);">🛡️ Open Admin Portal</a>
+      </nav>
+
+      <div class="sidebar-user-card">
+        <div id="sidebar-avatar"></div>
+        <div style="min-width:0;flex:1;">
+          <div id="sidebar-user-name" style="font-weight:700;font-size:0.86rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Member</div>
+          <div id="sidebar-user-id" class="member-id-small">UG-2026-00000</div>
+        </div>
+        <button class="btn btn-sm btn-glass" id="btn-sidebar-logout" title="Logout">🚪</button>
+      </div>
+    </aside>
+
+    <!-- Main Area -->
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-title">
+          <h1 id="topbar-heading">Member Dashboard</h1>
+          <p id="topbar-sub">Welcome back to Unity Group Community</p>
+        </div>
+        <div class="topbar-actions">
+          <button class="btn btn-sm btn-glass" id="topbar-notif-btn">🔔 <span id="topbar-notif-count">0</span></button>
+          <button class="btn btn-sm btn-danger" id="topbar-logout-btn">Logout</button>
+        </div>
+      </header>
+
+      <main class="content-body">
+        <!-- VIEW 1: DASHBOARD -->
+        <section id="view-dashboard" class="view-section fade-up">
+          <div class="welcome-hero glass-card">
+            <div class="hero-left">
+              <div id="hero-avatar"></div>
+              <div>
+                <span class="badge badge-emerald" id="hero-status-badge">✓ Verified Active Member</span>
+                <h2 style="font-size:1.55rem;font-weight:800;margin-top:6px;">Welcome, <span id="hero-name">Member</span></h2>
+                <p style="font-size:0.88rem;color:var(--text-secondary);" id="hero-meta">Member • Kano</p>
+                <div class="member-id-chip">
+                  <span>ID:</span>
+                  <span id="hero-member-id">UG-2026-00000</span>
+                  <button type="button" class="btn btn-sm btn-glass" id="btn-copy-mid" style="padding:3px 8px;font-size:0.72rem;">Copy</button>
+                </div>
+              </div>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:10px;">
+              <button class="btn btn-gold" data-jump="messages">💬 Contact Admin</button>
+              <button class="btn btn-emerald" data-jump="meetings">🎥 Live Meetings</button>
+              <button class="btn btn-glass" data-jump="idcard">🪪 View ID Card</button>
+              <button class="btn btn-glass" data-jump="profile">✏️ Edit Profile</button>
+            </div>
+          </div>
+
+          <div class="stats-grid">
+            <div class="glass-card stat-card">
+              <span class="stat-label">Total Registered Members</span>
+              <span class="stat-value" id="stat-total-members">0</span>
+              <span class="stat-sub" id="stat-online-members">0 online now</span>
+            </div>
+            <div class="glass-card stat-card">
+              <span class="stat-label">Upcoming &amp; Live Meetings</span>
+              <span class="stat-value" id="stat-meetings">0</span>
+              <span class="stat-sub" id="stat-live-meetings">0 live right now</span>
+            </div>
+            <div class="glass-card stat-card">
+              <span class="stat-label">Unread Admin Replies</span>
+              <span class="stat-value" id="stat-unread-msg">0</span>
+              <span class="stat-sub">Direct private inbox</span>
+            </div>
+            <div class="glass-card stat-card">
+              <span class="stat-label">Notifications</span>
+              <span class="stat-value" id="stat-unread-notif">0</span>
+              <span class="stat-sub">Community alerts</span>
+            </div>
+          </div>
+
+          <div class="dashboard-grid">
+            <div style="display:flex;flex-direction:column;gap:20px;">
+              <!-- Live / Upcoming Meetings Widget -->
+              <div class="glass-card panel-card">
+                <div class="panel-header">
+                  <h3>🎥 Upcoming Group Meetings</h3>
+                  <button class="btn btn-sm btn-glass" data-jump="meetings">View All</button>
+                </div>
+                <div id="dash-meetings-list" style="display:flex;flex-direction:column;gap:10px;"></div>
+              </div>
+
+              <!-- Announcements Widget -->
+              <div class="glass-card panel-card">
+                <div class="panel-header">
+                  <h3>📢 Community Announcements</h3>
+                </div>
+                <div id="dash-announcements-list" style="display:flex;flex-direction:column;gap:10px;"></div>
+              </div>
+            </div>
+
+            <div style="display:flex;flex-direction:column;gap:20px;">
+              <!-- Membership Summary -->
+              <div class="glass-card panel-card">
+                <div class="panel-header">
+                  <h3>🪪 Membership Information</h3>
+                  <button class="btn btn-sm btn-glass" data-jump="profile">Edit</button>
+                </div>
+                <div id="dash-membership-info" style="display:flex;flex-direction:column;gap:8px;font-size:0.88rem;"></div>
+              </div>
+
+              <!-- Community Members Preview -->
+              <div class="glass-card panel-card">
+                <div class="panel-header">
+                  <h3>👥 Community Members</h3>
+                  <button class="btn btn-sm btn-gold" data-jump="directory">Full Directory</button>
+                </div>
+                <div id="dash-recent-members" style="display:flex;flex-direction:column;gap:10px;"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 2: COMMUNITY MEMBER DIRECTORY -->
+        <section id="view-directory" class="view-section hidden fade-up">
+          <div class="glass-card panel-card" style="margin-bottom:18px;">
+            <div class="panel-header" style="margin-bottom:12px;">
+              <div>
+                <h3>Unity Group Community Directory</h3>
+                <p style="font-size:0.82rem;color:var(--text-muted);">Live directory of all registered Unity Group members. Private contact details are protected.</p>
+              </div>
+              <span class="badge badge-gold" id="dir-total-badge">0 Members</span>
+            </div>
+            <div class="search-bar-row" style="margin-bottom:0;">
+              <input type="search" id="dir-search-input" class="input" placeholder="Search by name, Member ID (UG-…), occupation, or role…">
+              <select id="dir-state-filter" class="input" style="max-width:230px;"></select>
+              <button class="btn btn-glass" id="dir-refresh-btn">↻ Refresh</button>
+            </div>
+          </div>
+          <div id="directory-grid" class="directory-grid"></div>
+        </section>
+
+        <!-- VIEW 3: PRIVATE MESSAGING WITH ADMIN -->
+        <section id="view-messages" class="view-section hidden fade-up">
+          <div class="chat-layout single">
+            <div class="chat-pane glass-card">
+              <div class="chat-header">
+                <div style="display:flex;align-items:center;gap:12px;">
+                  <img src="assets/icons/logo.svg" alt="Admin" style="width:42px;height:42px;border-radius:12px;">
+                  <div>
+                    <div style="font-weight:800;">Unity Group Administrator</div>
+                    <div style="font-size:0.78rem;color:#6ee7b7;">Private Encrypted Member Support • Photos, Videos &amp; Documents Supported</div>
+                  </div>
+                </div>
+                <span class="badge badge-gold">Direct Support</span>
+              </div>
+
+              <div class="chat-messages" id="member-chat-messages"></div>
+
+              <form class="chat-composer" id="member-chat-form">
+                <div id="member-attach-preview" class="hidden"></div>
+                <div class="chat-composer-row">
+                  <label class="btn btn-icon btn-glass" title="Attach Photo, Video, or Document" style="cursor:pointer;">
+                    📎
+                    <input type="file" id="member-chat-file" accept="image/*,video/*,.pdf,.doc,.docx,.xls,.xlsx,.txt,.zip" class="hidden">
+                  </label>
+                  <input type="text" id="member-chat-input" class="input" placeholder="Write a message to Unity Group Admin…">
+                  <button type="submit" class="btn btn-gold" id="member-chat-send">Send ➤</button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 4: LIVE GROUP VIDEO MEETINGS -->
+        <section id="view-meetings" class="view-section hidden fade-up">
+          <div class="glass-card panel-card" style="margin-bottom:18px;">
+            <div class="panel-header" style="margin-bottom:6px;">
+              <div>
+                <h3>🎥 Unity Group Live Video Meetings</h3>
+                <p style="font-size:0.84rem;color:var(--text-muted);">Join active Zoom-style community video calls with live camera, audio, screen sharing, and group chat.</p>
+              </div>
+              <button class="btn btn-sm btn-glass" id="btn-refresh-meetings">↻ Refresh</button>
+            </div>
+          </div>
+          <div id="member-meetings-list" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px;"></div>
+        </section>
+
+        <!-- VIEW 5: OFFICIAL PRINTABLE MEMBERSHIP ID CARD -->
+        <section id="view-idcard" class="view-section hidden fade-up">
+          <div class="glass-card panel-card" style="text-align:center;">
+            <h3 style="margin-bottom:6px;">Official Unity Group Membership ID Card</h3>
+            <p style="font-size:0.84rem;color:var(--text-muted);margin-bottom:22px;">Your unique Member ID is permanently linked to your Unity Group account.</p>
+
+            <div id="printable-id-card" class="id-card-frame">
+              <div class="id-card-banner">
+                <div style="display:flex;align-items:center;gap:10px;text-align:left;">
+                  <img src="assets/icons/logo.svg" alt="Unity Group" style="width:42px;height:42px;border-radius:10px;">
+                  <div>
+                    <div style="font-weight:800;font-size:1.05rem;">UNITY GROUP</div>
+                    <div style="font-size:0.7rem;color:var(--gold-light);letter-spacing:0.08em;text-transform:uppercase;">Official Member Identity Card</div>
+                  </div>
+                </div>
+                <span class="badge badge-emerald" id="idcard-status">ACTIVE</span>
+              </div>
+              <div class="id-card-body">
+                <div id="idcard-photo"></div>
+                <div style="text-align:left;flex:1;">
+                  <div style="font-size:1.22rem;font-weight:800;" id="idcard-name">Member Name</div>
+                  <div class="member-id-chip" style="margin:6px 0 10px;font-size:0.88rem;" id="idcard-mid">UG-2026-00000</div>
+                  <div style="font-size:0.82rem;color:var(--text-secondary);line-height:1.65;" id="idcard-details"></div>
+                </div>
+              </div>
+              <div class="id-card-footer">
+                <span>Issued: <strong id="idcard-issued">—</strong></span>
+                <span>Unity Group Portal Verification</span>
+              </div>
+            </div>
+
+            <div style="margin-top:20px;display:flex;justify-content:center;gap:12px;">
+              <button class="btn btn-gold" onclick="window.print()">🖨️ Print / Save ID Card (PDF)</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 6: NOTIFICATIONS -->
+        <section id="view-notifications" class="view-section hidden fade-up">
+          <div class="glass-card panel-card">
+            <div class="panel-header">
+              <h3>🔔 Messages &amp; Community Notifications</h3>
+              <button class="btn btn-sm btn-glass" id="btn-mark-all-read">Mark All Read</button>
+            </div>
+            <div id="notifications-list" style="display:flex;flex-direction:column;gap:10px;"></div>
+          </div>
+        </section>
+
+        <!-- VIEW 7: EDIT PROFILE -->
+        <section id="view-profile" class="view-section hidden fade-up">
+          <div class="glass-card panel-card" style="max-width:760px;">
+            <div class="panel-header">
+              <div>
+                <h3>⚙️ Edit Member Profile</h3>
+                <p style="font-size:0.82rem;color:var(--text-muted);">Keep your membership details updated. Your Unique Member ID cannot be altered.</p>
+              </div>
+            </div>
+            <form id="profile-form" class="form-grid">
+              <div class="form-group full">
+                <label>Profile Photograph</label>
+                <div class="photo-uploader">
+                  <div class="photo-preview" id="prof-photo-preview">👤</div>
+                  <div style="display:flex;flex-wrap:wrap;gap:8px;">
+                    <label class="btn btn-sm btn-glass" style="cursor:pointer;">
+                      🖼️ Change Photo
+                      <input type="file" id="prof-photo-file" accept="image/*" class="hidden">
+                    </label>
+                    <button type="button" class="btn btn-sm btn-gold" id="prof-btn-camera">📷 Take New Photo</button>
+                  </div>
+                </div>
+              </div>
+              <div class="form-group">
+                <label>Full Name <span class="req">*</span></label>
+                <input type="text" name="full_name" class="input" required>
+              </div>
+              <div class="form-group">
+                <label>Age</label>
+                <input type="number" name="age" class="input" min="13" max="120">
+              </div>
+              <div class="form-group">
+                <label>Phone Number <span class="req">*</span></label>
+                <input type="tel" name="phone" class="input" required>
+              </div>
+              <div class="form-group">
+                <label>Next of Kin</label>
+                <input type="text" name="next_of_kin" class="input">
+              </div>
+              <div class="form-group">
+                <label>State of Origin</label>
+                <select name="state_of_origin" id="prof-state-select" class="input"></select>
+              </div>
+              <div class="form-group">
+                <label>Local Government of Origin</label>
+                <input type="text" name="lga_of_origin" class="input">
+              </div>
+              <div class="form-group full">
+                <label>Permanent Address</label>
+                <input type="text" name="permanent_address" class="input">
+              </div>
+              <div class="form-group full">
+                <label>Current Address</label>
+                <input type="text" name="current_address" class="input">
+              </div>
+              <div class="form-group">
+                <label>Occupation / Business</label>
+                <input type="text" name="occupation" class="input">
+              </div>
+              <div class="form-group">
+                <label>Title / Position</label>
+                <input type="text" name="title_position" class="input">
+              </div>
+              <div class="form-group full">
+                <label>Public Community Bio</label>
+                <textarea name="bio" class="input" placeholder="Short introduction visible to other Unity Group members…"></textarea>
+              </div>
+              <div class="section-divider">Change Password (Optional)</div>
+              <div class="form-group">
+                <label>Current Password</label>
+                <input type="password" name="current_password" class="input" placeholder="Leave blank to keep current">
+              </div>
+              <div class="form-group">
+                <label>New Password</label>
+                <input type="password" name="new_password" class="input" minlength="6" placeholder="At least 6 characters">
+              </div>
+              <div class="form-group full">
+                <button type="submit" class="btn btn-gold btn-lg" id="btn-save-profile">Save Profile Changes</button>
+              </div>
+            </form>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- Mobile Bottom App Bar -->
+    <nav class="mobile-nav" id="mobile-nav">
+      <button class="mobile-nav-btn active" data-view="dashboard"><span>🏠</span>Home</button>
+      <button class="mobile-nav-btn" data-view="directory"><span>👥</span>Members</button>
+      <button class="mobile-nav-btn" data-view="messages"><span>💬</span>Admin</button>
+      <button class="mobile-nav-btn" data-view="meetings"><span>🎥</span>Meet</button>
+      <button class="mobile-nav-btn" data-view="idcard"><span>🪪</span>ID Card</button>
+    </nav>
+  </div>
+
+  <!-- =========================================================
+       INCOMING GROUP VIDEO CALL MODAL
+       ========================================================= -->
+  <div id="incoming-call-modal" class="incoming-call-backdrop hidden">
+    <div class="incoming-call-card glass-strong fade-up">
+      <div class="ring-pulse">
+        <img src="assets/icons/logo.svg" alt="Unity Group" style="width:66px;height:66px;border-radius:16px;">
+      </div>
+      <span class="badge badge-danger" style="margin-bottom:10px;"><span class="live-dot"></span> INCOMING GROUP VIDEO CALL</span>
+      <h2 id="inc-call-title" style="font-size:1.35rem;font-weight:800;margin-bottom:6px;">Unity Group Live Meeting</h2>
+      <p id="inc-call-host" style="font-size:0.88rem;color:var(--text-secondary);margin-bottom:22px;">Started by Administrator</p>
+      <div style="display:flex;gap:12px;">
+        <button type="button" class="btn btn-danger btn-lg" style="flex:1;" id="btn-decline-call">✕ Decline</button>
+        <button type="button" class="btn btn-emerald btn-lg" style="flex:1;" id="btn-accept-call">🎥 Accept &amp; Join</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MEMBER PUBLIC PROFILE MODAL -->
+  <div id="member-profile-modal" class="modal-backdrop hidden">
+    <div class="modal-card glass-strong fade-up" id="member-profile-modal-body"></div>
+  </div>
+
+  <!-- WEBRTC LIVE VIDEO MEETING OVERLAY ROOT -->
+  <div id="webrtc-room-root"></div>
+
+  <script src="assets/js/api.js"></script>
+  <script src="assets/js/pwa.js"></script>
+  <script src="assets/js/webrtc.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

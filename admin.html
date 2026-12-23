@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Unity Group — Secure Administrator Portal</title>
+  <meta name="theme-color" content="#063b2b">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/png" href="assets/icons/icon-192.png">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+
+  <!-- ADMIN LOGIN GATE -->
+  <section id="admin-login-screen" class="auth-wrap">
+    <div class="auth-card narrow glass-strong fade-up" style="border-color:var(--glass-border-gold);">
+      <div class="auth-header">
+        <img src="assets/icons/logo.svg" alt="Unity Group">
+        <div>
+          <h1 style="font-size:1.3rem;font-weight:800;">Administrator Portal</h1>
+          <p style="font-size:0.8rem;color:var(--gold-light);">Authorized Unity Group Leadership Only</p>
+        </div>
+      </div>
+
+      <form id="admin-login-form" class="form-grid">
+        <div class="form-group full">
+          <label for="admin-identifier">Administrator Email or ID <span class="req">*</span></label>
+          <input type="text" id="admin-identifier" class="input" placeholder="admin@unitygroup.org" required autocomplete="username">
+        </div>
+        <div class="form-group full">
+          <label for="admin-password">Administrator Password <span class="req">*</span></label>
+          <input type="password" id="admin-password" class="input" placeholder="Enter admin password" required autocomplete="current-password">
+        </div>
+        <div class="form-group full" style="margin-top:6px;">
+          <button type="submit" class="btn btn-gold btn-lg btn-block" id="btn-admin-login">🛡️ Unlock Admin Dashboard</button>
+        </div>
+        <div class="form-group full" style="text-align:center;">
+          <a href="index.html" style="font-size:0.84rem;">← Return to Unity Group Member App</a>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- ADMIN DASHBOARD SHELL -->
+  <div id="admin-app" class="app-shell hidden">
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <img src="assets/icons/logo.svg" alt="Unity Group">
+        <div>
+          <h2>Unity Group</h2>
+          <span>Administrator Control</span>
+        </div>
+      </div>
+
+      <nav class="nav-menu">
+        <button class="nav-item active" data-aview="overview">📊 Admin Overview</button>
+        <button class="nav-item" data-aview="members">👥 Manage Members</button>
+        <button class="nav-item" data-aview="inbox">💬 Member Inbox <span class="nav-badge hidden" id="admin-badge-msg">0</span></button>
+        <button class="nav-item" data-aview="meetings">🎥 Live Meetings <span class="nav-badge danger hidden" id="admin-badge-live">LIVE</span></button>
+        <button class="nav-item" data-aview="announcements">📢 Announcements &amp; Alerts</button>
+        <a class="nav-item" href="index.html">📱 Member App View</a>
+      </nav>
+
+      <div class="sidebar-user-card">
+        <div id="admin-sidebar-avatar"></div>
+        <div style="min-width:0;flex:1;">
+          <div id="admin-sidebar-name" style="font-weight:700;font-size:0.85rem;">Administrator</div>
+          <div id="admin-sidebar-id" class="member-id-small">UG-ADMIN-001</div>
+        </div>
+        <button class="btn btn-sm btn-danger" id="btn-admin-logout" title="Logout">🚪</button>
+      </div>
+    </aside>
+
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-title">
+          <h1 id="admin-topbar-title">Administrator Overview</h1>
+          <p id="admin-topbar-sub">Real-time Unity Group platform management</p>
+        </div>
+        <div class="topbar-actions">
+          <button class="btn btn-sm btn-emerald" id="btn-quick-call-all">🎥 Call Entire Group Now</button>
+          <button class="btn btn-sm btn-danger" id="btn-admin-top-logout">Logout</button>
+        </div>
+      </header>
+
+      <main class="content-body">
+        <!-- 1. OVERVIEW -->
+        <section id="aview-overview" class="aview-section fade-up">
+          <div class="stats-grid">
+            <div class="glass-card stat-card">
+              <span class="stat-label">Total Members</span>
+              <span class="stat-value" id="adm-stat-total">0</span>
+              <span class="stat-sub" id="adm-stat-active">0 active</span>
+            </div>
+            <div class="glass-card stat-card">
+              <span class="stat-label">Online Right Now</span>
+              <span class="stat-value" id="adm-stat-online">0</span>
+              <span class="stat-sub" id="adm-stat-suspended">0 suspended</span>
+            </div>
+            <div class="glass-card stat-card">
+              <span class="stat-label">Unread Member Messages</span>
+              <span class="stat-value" id="adm-stat-unread">0</span>
+              <span class="stat-sub">Central support inbox</span>
+            </div>
+            <div class="glass-card stat-card">
+              <span class="stat-label">Live Meetings</span>
+              <span class="stat-value" id="adm-stat-live">0</span>
+              <span class="stat-sub" id="adm-stat-ann">0 announcements</span>
+            </div>
+          </div>
+
+          <div class="dashboard-grid">
+            <div class="glass-card panel-card">
+              <div class="panel-header">
+                <h3>🆕 Recent Member Registrations</h3>
+                <button class="btn btn-sm btn-gold" data-ajump="members">Manage All</button>
+              </div>
+              <div id="adm-recent-members" style="display:flex;flex-direction:column;gap:10px;"></div>
+            </div>
+
+            <div class="glass-card panel-card">
+              <div class="panel-header">
+                <h3>🟢 Active Online Members</h3>
+              </div>
+              <div id="adm-online-members" style="display:flex;flex-direction:column;gap:10px;"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. MANAGE MEMBERS -->
+        <section id="aview-members" class="aview-section hidden fade-up">
+          <div class="glass-card panel-card" style="margin-bottom:16px;">
+            <div class="panel-header" style="margin-bottom:12px;">
+              <h3>All Registered Unity Group Members</h3>
+              <span class="badge badge-gold" id="adm-members-count">0 Members</span>
+            </div>
+            <div class="search-bar-row" style="margin-bottom:0;">
+              <input type="search" id="adm-member-search" class="input" placeholder="Search by Name, Member ID, Phone, Email, or State…">
+              <select id="adm-member-status-filter" class="input" style="max-width:190px;">
+                <option value="">All Statuses</option>
+                <option value="active">Active</option>
+                <option value="pending">Pending</option>
+                <option value="suspended">Suspended</option>
+              </select>
+              <button class="btn btn-glass" id="adm-members-refresh">↻ Refresh</button>
+            </div>
+          </div>
+
+          <div class="glass-card table-wrap">
+            <table class="glass-table">
+              <thead>
+                <tr>
+                  <th>Member</th>
+                  <th>Member ID</th>
+                  <th>Contact</th>
+                  <th>Origin &amp; Business</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="adm-members-tbody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- 3. CENTRAL MEMBER INBOX -->
+        <section id="aview-inbox" class="aview-section hidden fade-up">
+          <div class="chat-layout">
+            <div class="inbox-pane glass-card">
+              <div class="chat-header" style="padding:12px 14px;">
+                <strong>Member Conversations</strong>
+                <button class="btn btn-sm btn-glass" id="adm-inbox-refresh">↻</button>
+              </div>
+              <div style="padding:8px 10px;border-bottom:1px solid var(--glass-border);">
+                <input type="search" id="adm-inbox-search" class="input" placeholder="Filter by name or ID…" style="padding:8px 11px;font-size:0.84rem;">
+              </div>
+              <div class="inbox-list" id="adm-inbox-list"></div>
+            </div>
+
+            <div class="chat-pane glass-card">
+              <div class="chat-header" id="adm-chat-header">
+                <div>
+                  <strong>Select a member conversation</strong>
+                  <div style="font-size:0.78rem;color:var(--text-muted);">View photos, videos, documents &amp; reply directly</div>
+                </div>
+              </div>
+              <div class="chat-messages" id="adm-chat-messages">
+                <div style="margin:auto;color:var(--text-muted);text-align:center;">Choose a member on the left to open their private chat thread.</div>
+              </div>
+              <form class="chat-composer hidden" id="adm-chat-form">
+                <div id="adm-attach-preview" class="hidden"></div>
+                <div class="chat-composer-row">
+                  <label class="btn btn-icon btn-glass" title="Attach Photo, Video, or Document" style="cursor:pointer;">
+                    📎
+                    <input type="file" id="adm-chat-file" accept="image/*,video/*,.pdf,.doc,.docx,.xls,.xlsx,.txt,.zip" class="hidden">
+                  </label>
+                  <input type="text" id="adm-chat-input" class="input" placeholder="Reply to member…">
+                  <button type="submit" class="btn btn-gold" id="adm-chat-send">Send Reply ➤</button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. LIVE GROUP VIDEO MEETINGS -->
+        <section id="aview-meetings" class="aview-section hidden fade-up">
+          <div class="dashboard-grid" style="margin-bottom:20px;">
+            <div class="glass-card panel-card">
+              <div class="panel-header">
+                <h3>🎥 Start or Schedule Group Video Meeting</h3>
+              </div>
+              <form id="adm-meeting-form" class="form-grid">
+                <div class="form-group full">
+                  <label>Meeting Title <span class="req">*</span></label>
+                  <input type="text" name="title" class="input" placeholder="e.g. Unity Group Monthly General Assembly" required>
+                </div>
+                <div class="form-group full">
+                  <label>Agenda / Description</label>
+                  <textarea name="description" class="input" placeholder="Topics to discuss in this live session…"></textarea>
+                </div>
+                <div class="form-group">
+                  <label>Schedule Date &amp; Time (Optional)</label>
+                  <input type="datetime-local" name="scheduled_at" class="input">
+                </div>
+                <div class="form-group" style="justify-content:center;gap:10px;">
+                  <label style="display:flex;align-items:center;gap:8px;cursor:pointer;">
+                    <input type="checkbox" name="allow_screen_share" checked> Allow members to share screens
+                  </label>
+                  <label style="display:flex;align-items:center;gap:8px;cursor:pointer;">
+                    <input type="checkbox" name="mute_on_entry"> Mute members on entry
+                  </label>
+                </div>
+                <div class="form-group">
+                  <button type="submit" data-mode="live" class="btn btn-emerald btn-block">🚀 Start Now &amp; Call All Members</button>
+                </div>
+                <div class="form-group">
+                  <button type="submit" data-mode="schedule" class="btn btn-gold btn-block">📅 Schedule &amp; Notify Community</button>
+                </div>
+              </form>
+            </div>
+
+            <div class="glass-card panel-card">
+              <div class="panel-header">
+                <h3>🛡️ Host Controls Guide</h3>
+              </div>
+              <ul class="pwa-steps-list" style="margin-top:4px;">
+                <li><span class="step-num">1</span><span><strong>Call Entire Community:</strong> Starting a meeting instantly rings all active members inside their Unity Group PWA with Accept/Decline controls.</span></li>
+                <li><span class="step-num">2</span><span><strong>Real-Time WebRTC:</strong> Multi-participant camera, audio, screen sharing, and live chat across Android, iPhone, tablets, and desktops.</span></li>
+                <li><span class="step-num">3</span><span><strong>Moderation Power:</strong> Inside the meeting room, open <strong>People</strong> to mute individuals, Mute All, remove participants, or lock screen sharing.</span></li>
+                <li><span class="step-num">4</span><span><strong>End For Everyone:</strong> Clicking <strong>End For All</strong> immediately closes the session for all joined members.</span></li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="glass-card panel-card">
+            <div class="panel-header">
+              <h3>All Group Meetings &amp; Invitations</h3>
+              <button class="btn btn-sm btn-glass" id="adm-meetings-refresh">↻ Refresh</button>
+            </div>
+            <div id="adm-meetings-list" style="display:flex;flex-direction:column;gap:12px;"></div>
+          </div>
+        </section>
+
+        <!-- 5. ANNOUNCEMENTS & COMMUNITY NOTIFICATIONS -->
+        <section id="aview-announcements" class="aview-section hidden fade-up">
+          <div class="dashboard-grid" style="margin-bottom:20px;">
+            <div class="glass-card panel-card">
+              <div class="panel-header">
+                <h3>📢 Broadcast Community Announcement</h3>
+              </div>
+              <form id="adm-announcement-form" class="form-grid">
+                <div class="form-group full">
+                  <label>Announcement Title <span class="req">*</span></label>
+                  <input type="text" name="title" class="input" placeholder="e.g. Important Unity Group Update" required>
+                </div>
+                <div class="form-group full">
+                  <label>Priority</label>
+                  <select name="priority" class="input">
+                    <option value="normal">Normal</option>
+                    <option value="important">Important</option>
+                    <option value="urgent">Urgent</option>
+                  </select>
+                </div>
+                <div class="form-group full">
+                  <label>Message <span class="req">*</span></label>
+                  <textarea name="content" class="input" placeholder="Write your community announcement…" required></textarea>
+                </div>
+                <div class="form-group full">
+                  <button type="submit" class="btn btn-gold btn-block">📢 Send Announcement to All Members</button>
+                </div>
+              </form>
+            </div>
+
+            <div class="glass-card panel-card">
+              <div class="panel-header">
+                <h3>🔔 Send Direct Community Notification</h3>
+              </div>
+              <form id="adm-notif-form" class="form-grid">
+                <div class="form-group full">
+                  <label>Notification Title <span class="req">*</span></label>
+                  <input type="text" name="title" class="input" placeholder="e.g. Reminder: Complete Your Profile" required>
+                </div>
+                <div class="form-group full">
+                  <label>Notification Message <span class="req">*</span></label>
+                  <textarea name="body" class="input" placeholder="Notification details…" required></textarea>
+                </div>
+                <div class="form-group full">
+                  <button type="submit" class="btn btn-emerald btn-block">🔔 Send Notification to Everyone</button>
+                </div>
+              </form>
+            </div>
+          </div>
+
+          <div class="glass-card panel-card">
+            <div class="panel-header">
+              <h3>Published Announcements</h3>
+            </div>
+            <div id="adm-announcements-list" style="display:flex;flex-direction:column;gap:10px;"></div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <nav class="mobile-nav">
+      <button class="mobile-nav-btn active" data-aview="overview"><span>📊</span>Overview</button>
+      <button class="mobile-nav-btn" data-aview="members"><span>👥</span>Members</button>
+      <button class="mobile-nav-btn" data-aview="inbox"><span>💬</span>Inbox</button>
+      <button class="mobile-nav-btn" data-aview="meetings"><span>🎥</span>Meetings</button>
+      <button class="mobile-nav-btn" data-aview="announcements"><span>📢</span>Alerts</button>
+    </nav>
+  </div>
+
+  <!-- ADMIN DETAIL MODAL (MEMBER PROFILE / MEETING INVITATIONS) -->
+  <div id="admin-detail-modal" class="modal-backdrop hidden">
+    <div class="modal-card glass-strong fade-up" id="admin-detail-modal-body"></div>
+  </div>
+
+  <!-- WEBRTC LIVE VIDEO MEETING OVERLAY ROOT -->
+  <div id="webrtc-room-root"></div>
+
+  <script src="assets/js/api.js"></script>
+  <script src="assets/js/webrtc.js"></script>
+  <script src="assets/js/admin.js"></script>
+</body>
+</html>

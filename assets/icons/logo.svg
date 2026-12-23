@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <linearGradient id="ugBg" x1="0" y1="0" x2="128" y2="128" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0a5c44"/>
+      <stop offset="100%" stop-color="#04261c"/>
+    </linearGradient>
+    <linearGradient id="ugGold" x1="20" y1="20" x2="108" y2="108" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#fbbf24"/>
+      <stop offset="100%" stop-color="#f59e0b"/>
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="28" fill="url(#ugBg)"/>
+  <rect x="6" y="6" width="116" height="116" rx="23" stroke="url(#ugGold)" stroke-opacity="0.45" stroke-width="3"/>
+  <circle cx="64" cy="46" r="14" stroke="url(#ugGold)" stroke-width="5.5"/>
+  <path d="M36 88c0-14 12.5-24 28-24s28 10 28 24" stroke="url(#ugGold)" stroke-width="5.5" stroke-linecap="round"/>
+  <circle cx="93" cy="54" r="8" stroke="url(#ugGold)" stroke-width="4" stroke-opacity="0.8"/>
+  <path d="M97 70c7 2 12 8 12 16" stroke="url(#ugGold)" stroke-width="4" stroke-linecap="round" stroke-opacity="0.8"/>
+  <circle cx="35" cy="54" r="8" stroke="url(#ugGold)" stroke-width="4" stroke-opacity="0.8"/>
+  <path d="M31 70c-7 2-12 8-12 16" stroke="url(#ugGold)" stroke-width="4" stroke-linecap="round" stroke-opacity="0.8"/>
+</svg>
