@@ -8,7 +8,7 @@ declare(strict_types=1);
  *   2) Vercel Serverless PHP + Neon PostgreSQL (DATABASE_URL) + Cloudinary (CLOUDINARY_URL)
  */
 
-define('APP_NAME', 'Inuwa Membership Group Portal');
+define('APP_NAME', 'Inuwa Membership Group');
 define('APP_VERSION', '2.1.0');
 
 // Connection URL override (supports Neon PostgreSQL DATABASE_URL / POSTGRES_URL or MYSQL_URL)
