@@ -101,8 +101,8 @@ try {
             ? 'Account Suspended'
             : ($status === 'active' ? 'Account Active / Approved' : 'Account Status Updated');
         $body = $status === 'suspended'
-            ? 'Your Unity Group account has been suspended by an administrator.'
-            : 'Your Unity Group membership account is active and verified.';
+            ? 'Your Inuwa Membership Group account has been suspended by an administrator.'
+            : 'Your Inuwa Membership Group membership account is active and verified.';
 
         createNotification($pdo, $userId, 'system', $title, $body, $userId);
         jsonResponse(['ok' => true, 'status' => $status, 'message' => "Member status updated to {$status}."]);

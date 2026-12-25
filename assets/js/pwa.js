@@ -1,4 +1,4 @@
-/* Unity Group Genuine PWA Installation Gate & Detection Engine */
+/* Inuwa Membership Group Genuine PWA Installation Gate & Detection Engine */
 window.UnityPWA = (() => {
   let deferredPrompt = null;
   let onUnlockedCallback = null;
@@ -86,7 +86,7 @@ window.UnityPWA = (() => {
     if (deferredPrompt) {
       btn.classList.remove('hidden');
       btn.disabled = false;
-      btn.innerHTML = '<span>⬇</span> INSTALL UNITY GROUP APP';
+      btn.innerHTML = '<span>⬇</span> INSTALL Inuwa Membership Group APP';
       instructions.classList.add('hidden');
       return;
     }
@@ -100,7 +100,7 @@ window.UnityPWA = (() => {
         <li><span class="step-num">1</span><span>Open this link in <strong>Safari</strong> if you are inside an in-app browser.</span></li>
         <li><span class="step-num">2</span><span>Tap the <strong>Share</strong> icon <span class="badge badge-gold">⎋</span> at the bottom of your screen.</span></li>
         <li><span class="step-num">3</span><span>Scroll down and tap <strong>Add to Home Screen</strong>, then tap <strong>Add</strong>.</span></li>
-        <li><span class="step-num">4</span><span>Close Safari and launch <strong>Unity Group</strong> from your Home Screen icon to unlock Registration &amp; Sign In.</span></li>
+        <li><span class="step-num">4</span><span>Close Safari and launch <strong>Inuwa Membership Group</strong> from your Home Screen icon to unlock Registration &amp; Sign In.</span></li>
       `;
     } else if (isSafariBrowser()) {
       btn.classList.add('hidden');
@@ -108,19 +108,19 @@ window.UnityPWA = (() => {
       titleEl.textContent = 'Install on macOS Safari';
       listEl.innerHTML = `
         <li><span class="step-num">1</span><span>In Safari's menu bar, click <strong>File → Add to Dock…</strong> (or click the Share icon).</span></li>
-        <li><span class="step-num">2</span><span>Click <strong>Add</strong> to install Unity Group as a standalone app.</span></li>
-        <li><span class="step-num">3</span><span>Open the installed <strong>Unity Group</strong> app from your Dock to continue.</span></li>
+        <li><span class="step-num">2</span><span>Click <strong>Add</strong> to install Inuwa Membership Group as a standalone app.</span></li>
+        <li><span class="step-num">3</span><span>Open the installed <strong>Inuwa Membership Group</strong> app from your Dock to continue.</span></li>
       `;
     } else {
       // Chromium / Android / Desktop waiting for prompt or installable via browser menu
       btn.classList.remove('hidden');
-      btn.innerHTML = '<span>⬇</span> INSTALL UNITY GROUP APP';
+      btn.innerHTML = '<span>⬇</span> INSTALL Inuwa Membership Group APP';
       instructions.classList.remove('hidden');
       titleEl.textContent = 'Install App on Android or Desktop Browser';
       listEl.innerHTML = `
-        <li><span class="step-num">1</span><span>Tap the <strong>INSTALL UNITY GROUP APP</strong> button above (or tap your browser menu <strong>⋮</strong> / address bar <strong>⊕ Install</strong> icon).</span></li>
+        <li><span class="step-num">1</span><span>Tap the <strong>INSTALL Inuwa Membership Group APP</strong> button above (or tap your browser menu <strong>⋮</strong> / address bar <strong>⊕ Install</strong> icon).</span></li>
         <li><span class="step-num">2</span><span>Confirm <strong>Install</strong> in your browser's native installation dialog.</span></li>
-        <li><span class="step-num">3</span><span>Once installed, you will be automatically redirected to <strong>Registration &amp; Sign In</strong> (or open Unity Group from your Home Screen / App Launcher).</span></li>
+        <li><span class="step-num">3</span><span>Once installed, you will be automatically redirected to <strong>Registration &amp; Sign In</strong> (or open Inuwa Membership Group from your Home Screen / App Launcher).</span></li>
       `;
     }
   }
@@ -131,7 +131,7 @@ window.UnityPWA = (() => {
         deferredPrompt.prompt();
         const choice = await deferredPrompt.userChoice;
         if (choice && choice.outcome === 'accepted') {
-          UG.toast('Installing Unity Group App…', 'success');
+          UG.toast('Installing Inuwa Membership Group App…', 'success');
           updateSwIndicator('Completing PWA installation…');
           // Wait for native 'appinstalled' event (fallback verification after brief delay only if browser confirmed accepted)
           setTimeout(async () => {
@@ -141,7 +141,7 @@ window.UnityPWA = (() => {
             }
           }, 1800);
         } else {
-          UG.toast('Installation cancelled. You must install the app to access Unity Group.', 'error');
+          UG.toast('Installation cancelled. You must install the app to access Inuwa Membership Group.', 'error');
         }
         deferredPrompt = null;
         renderInstallInstructions();
@@ -185,7 +185,7 @@ window.UnityPWA = (() => {
     window.addEventListener('appinstalled', () => {
       deferredPrompt = null;
       localStorage.setItem(INSTALLED_STORAGE_KEY, '1');
-      UG.toast('Unity Group App installed successfully! Redirecting…', 'success');
+      UG.toast('Inuwa Membership Group App installed successfully! Redirecting…', 'success');
       setTimeout(completeUnlock, 600);
     });
 
@@ -221,7 +221,7 @@ window.UnityPWA = (() => {
     if (verifyBtn) {
       verifyBtn.onclick = async () => {
         if (await isPwaInstalled()) {
-          UG.toast('PWA installation verified! Opening Unity Group…', 'success');
+          UG.toast('PWA installation verified! Opening Inuwa Membership Group…', 'success');
           completeUnlock();
         } else {
           UG.toast('Not detected in installed app mode yet. Please install the app and open it from your Home Screen or App Launcher.', 'error', 4800);

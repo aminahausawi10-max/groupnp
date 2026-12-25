@@ -5,3 +5,5 @@ uploads/media/*
 .env.local
 .DS_Store
 Thumbs.db
+.neon
+node_modules/

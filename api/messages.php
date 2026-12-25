@@ -175,7 +175,7 @@ try {
                 $pdo,
                 $memberUserId,
                 'message',
-                'Reply from Unity Group Admin',
+                'Reply from Inuwa Membership Group Admin',
                 $preview,
                 $msgId
             );

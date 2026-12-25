@@ -135,7 +135,7 @@ function ensureSchema(PDO $pdo): void
     if ($adminCount === 0) {
         $stmt = $pdo->prepare(
             "INSERT INTO users (member_id, role, status, full_name, age, phone, email, password_hash, state_of_origin, lga_of_origin, occupation, title_position, bio, pwa_installed)
-             VALUES (:member_id, 'admin', 'active', :full_name, 35, :phone, :email, :password_hash, 'Kano', 'Municipal', 'Community Administration', 'Chief Administrator', 'Official Unity Group Platform Administrator', 1)"
+             VALUES (:member_id, 'admin', 'active', :full_name, 35, :phone, :email, :password_hash, 'Kano', 'Municipal', 'Community Administration', 'Chief Administrator', 'Official Inuwa Membership Group Platform Administrator', 1)"
         );
         $stmt->execute([
             ':member_id' => 'UG-ADMIN-001',

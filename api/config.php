@@ -2,13 +2,13 @@
 declare(strict_types=1);
 
 /**
- * Unity Group Community Platform - Core Configuration
+ * Inuwa Membership Group Community Platform - Core Configuration
  * Works out-of-the-box for:
  *   1) Local / cPanel PHP + MySQL/MariaDB
  *   2) Vercel Serverless PHP + Neon PostgreSQL (DATABASE_URL) + Cloudinary (CLOUDINARY_URL)
  */
 
-define('APP_NAME', 'Unity Group Portal');
+define('APP_NAME', 'Inuwa Membership Group Portal');
 define('APP_VERSION', '2.1.0');
 
 // Connection URL override (supports Neon PostgreSQL DATABASE_URL / POSTGRES_URL or MYSQL_URL)
@@ -39,7 +39,7 @@ define('MAX_DOC_BYTES', 15 * 1024 * 1024);      // 15 MB
 // Default seeded administrator account (override via Vercel env vars or change after login!)
 define('DEFAULT_ADMIN_EMAIL', getenv('UG_ADMIN_EMAIL') ?: 'admin@unitygroup.org');
 define('DEFAULT_ADMIN_PASSWORD', getenv('UG_ADMIN_PASSWORD') ?: 'UnityAdmin@2026');
-define('DEFAULT_ADMIN_NAME', getenv('UG_ADMIN_NAME') ?: 'Unity Group Administrator');
+define('DEFAULT_ADMIN_NAME', getenv('UG_ADMIN_NAME') ?: 'Inuwa Membership Group Administrator');
 define('DEFAULT_ADMIN_PHONE', getenv('UG_ADMIN_PHONE') ?: '0800 000 0001');
 
 // WebRTC ICE Servers (STUN included by default; add TURN credentials for strict cellular NATs)

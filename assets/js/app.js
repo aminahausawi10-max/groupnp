@@ -1,4 +1,4 @@
-/* Unity Group Member Portal Main Application Controller */
+/* Inuwa Membership Group Member Portal Main Application Controller */
 (() => {
   let currentUser = null;
   let currentView = 'dashboard';
@@ -16,13 +16,13 @@
   let dirPollTimer = null;
 
   const VIEW_TITLES = {
-    dashboard: ['Member Dashboard', 'Your Unity Group overview, stats & quick actions'],
-    directory: ['Member Directory', 'Explore and connect with registered Unity Group members'],
+    dashboard: ['Member Dashboard', 'Your Inuwa Membership Group overview, stats & quick actions'],
+    directory: ['Member Directory', 'Explore and connect with registered Inuwa Membership Group members'],
     messages: ['Contact Admin', 'Private direct messaging with photos, videos & documents'],
-    meetings: ['Live Video Meetings', 'Zoom-style Unity Group real-time community meetings'],
-    idcard: ['My Membership ID Card', 'Your permanent Unity Group digital & printable ID'],
+    meetings: ['Live Video Meetings', 'Zoom-style Inuwa Membership Group real-time community meetings'],
+    idcard: ['My Membership ID Card', 'Your permanent Inuwa Membership Group digital & printable ID'],
     notifications: ['Notifications', 'Admin replies, announcements & live meeting alerts'],
-    profile: ['Edit Profile', 'Update your Unity Group membership information'],
+    profile: ['Edit Profile', 'Update your Inuwa Membership Group membership information'],
   };
 
   document.addEventListener('DOMContentLoaded', () => {
@@ -110,7 +110,7 @@
           identifier: document.getElementById('login-identifier').value.trim(),
           password: document.getElementById('login-password').value,
         });
-        UG.toast('Welcome back to Unity Group!', 'success');
+        UG.toast('Welcome back to Inuwa Membership Group!', 'success');
         enterMemberApp(res.user);
       } catch (err) {
         UG.toast(err.message, 'error');
@@ -190,7 +190,7 @@
 
     document.getElementById('hero-avatar').innerHTML = UG.avatarHtml(currentUser.photo_url, currentUser.full_name, 'avatar-lg');
     document.getElementById('hero-name').textContent = currentUser.full_name;
-    document.getElementById('hero-meta').textContent = `${currentUser.title_position || 'Member'} • ${currentUser.occupation || 'Unity Group'} • ${currentUser.state_of_origin || ''}`;
+    document.getElementById('hero-meta').textContent = `${currentUser.title_position || 'Member'} • ${currentUser.occupation || 'Inuwa Membership Group'} • ${currentUser.state_of_origin || ''}`;
     document.getElementById('hero-member-id').textContent = currentUser.member_id;
     document.getElementById('hero-status-badge').textContent = currentUser.status === 'active' ? '✓ Verified Active Member' : `Status: ${currentUser.status}`;
 
@@ -400,7 +400,7 @@
       b.classList.toggle('active', b.dataset.view === view);
     });
 
-    const [h, sub] = VIEW_TITLES[view] || ['Unity Group', ''];
+    const [h, sub] = VIEW_TITLES[view] || ['Inuwa Membership Group', ''];
     document.getElementById('topbar-heading').textContent = h;
     document.getElementById('topbar-sub').textContent = sub;
 
@@ -576,7 +576,7 @@
           <div style="display:flex;justify-content:space-between;"><span style="color:var(--text-muted);">State of Origin</span><strong>${UG.esc(m.state_of_origin || '—')}</strong></div>
           <div style="display:flex;justify-content:space-between;"><span style="color:var(--text-muted);">Member Since</span><strong>${UG.formatDate(m.joined_at || m.created_at)}</strong></div>
         </div>
-        <p style="font-size:0.74rem;color:var(--text-muted);margin-top:12px;">🔒 Private contact details, addresses, and next-of-kin records are protected by Unity Group privacy policy.</p>
+        <p style="font-size:0.74rem;color:var(--text-muted);margin-top:12px;">🔒 Private contact details, addresses, and next-of-kin records are protected by Inuwa Membership Group privacy policy.</p>
       `;
       modal.classList.remove('hidden');
       document.getElementById('close-member-modal').onclick = () => modal.classList.add('hidden');
@@ -592,7 +592,7 @@
         document.getElementById('member-chat-messages').innerHTML = `
           <div style="text-align:center;color:var(--text-muted);margin:auto;max-width:360px;">
             <div style="font-size:2.4rem;margin-bottom:8px;">💬</div>
-            <strong style="color:#fff;">Direct Line to Unity Group Admin</strong>
+            <strong style="color:#fff;">Direct Line to Inuwa Membership Group Admin</strong>
             <p style="font-size:0.84rem;margin-top:6px;">Send a text message, photograph, video, or document anytime. You'll be notified instantly when the Administrator replies.</p>
           </div>
         `;
@@ -634,7 +634,7 @@
       const el = document.createElement('div');
       el.className = `msg-bubble ${isMine ? 'outgoing' : 'incoming'}`;
       el.innerHTML = `
-        <div class="msg-sender">${isMine ? 'You' : `🛡️ ${UG.esc(m.sender_name || 'Unity Group Admin')}`}</div>
+        <div class="msg-sender">${isMine ? 'You' : `🛡️ ${UG.esc(m.sender_name || 'Inuwa Membership Group Admin')}`}</div>
         ${m.body ? `<div style="white-space:pre-wrap;">${UG.esc(m.body)}</div>` : ''}
         ${renderAttachmentHtml(m)}
         <div class="msg-time">${UG.formatDateTime(m.created_at)}</div>
@@ -649,7 +649,7 @@
       const res = await UG.apiGet('api/meetings.php?action=list');
       const wrap = document.getElementById('member-meetings-list');
       if (!res.meetings.length) {
-        wrap.innerHTML = `<div class="glass-card panel-card" style="grid-column:1/-1;text-align:center;color:var(--text-muted);">No live or scheduled Unity Group meetings yet. When the Administrator starts a call, you will receive an instant incoming call alert!</div>`;
+        wrap.innerHTML = `<div class="glass-card panel-card" style="grid-column:1/-1;text-align:center;color:var(--text-muted);">No live or scheduled Inuwa Membership Group meetings yet. When the Administrator starts a call, you will receive an instant incoming call alert!</div>`;
         return;
       }
 
@@ -758,13 +758,13 @@
     if (activeIncomingCall && activeIncomingCall.id === call.id) return;
 
     activeIncomingCall = call;
-    document.getElementById('inc-call-title').textContent = call.title || 'Unity Group Live Meeting';
-    document.getElementById('inc-call-host').textContent = `${call.host_name} is calling Unity Group (${call.active_participants} joined)`;
+    document.getElementById('inc-call-title').textContent = call.title || 'Inuwa Membership Group Live Meeting';
+    document.getElementById('inc-call-host').textContent = `${call.host_name} is calling Inuwa Membership Group (${call.active_participants} joined)`;
     document.getElementById('incoming-call-modal').classList.remove('hidden');
     UG.startRingtone();
 
     if ('Notification' in window && Notification.permission === 'granted') {
-      new Notification('Unity Group Live Video Meeting', {
+      new Notification('Inuwa Membership Group Live Video Meeting', {
         body: `${call.host_name} started "${call.title}". Tap to join now!`,
         icon: 'assets/icons/icon-192.png',
       });

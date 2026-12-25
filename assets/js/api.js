@@ -1,4 +1,4 @@
-/* Unity Group Shared API Client & UI Utilities */
+/* Inuwa Membership Group Shared API Client & UI Utilities */
 window.UG = (() => {
   const NIGERIAN_STATES = [
     'Kano', 'Abia', 'Adamawa', 'Akwa Ibom', 'Anambra', 'Bauchi', 'Bayelsa', 'Benue',

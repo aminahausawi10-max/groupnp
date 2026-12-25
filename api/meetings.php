@@ -57,7 +57,7 @@ function inviteAllActiveMembers(PDO $pdo, int $meetingId, string $title, string 
         $notifStmt->execute([
             ':uid' => $uid,
             ':title' => "Live Group Meeting: {$title}",
-            ':body' => "{$hostName} has started a Unity Group video meeting. Tap to join now!",
+            ':body' => "{$hostName} has started a Inuwa Membership Group video meeting. Tap to join now!",
             ':ref' => $meetingId,
         ]);
     }
@@ -96,7 +96,7 @@ try {
 
         $title = trim((string)($data['title'] ?? ''));
         if ($title === '') {
-            $title = 'Unity Group Live Community Meeting';
+            $title = 'Inuwa Membership Group Live Community Meeting';
         }
         $description = trim((string)($data['description'] ?? ''));
         $startNow = !empty($data['start_now']);

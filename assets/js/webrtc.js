@@ -1,4 +1,4 @@
-/* Unity Group Zoom-Style Real-Time WebRTC Group Video Meeting Engine */
+/* Inuwa Membership Group Zoom-Style Real-Time WebRTC Group Video Meeting Engine */
 window.UnityMeeting = (() => {
   let activeMeeting = null;
   let currentUser = null;
@@ -605,7 +605,7 @@ window.UnityMeeting = (() => {
 
     if (isHost) {
       root.querySelector('#ug-host-end-btn').onclick = () => {
-        if (confirm('End this live meeting for all Unity Group participants?')) {
+        if (confirm('End this live meeting for all Inuwa Membership Group participants?')) {
           sendHostAction('end_meeting');
         }
       };

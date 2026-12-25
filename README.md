@@ -1,6 +1,6 @@
-# Unity Group — Community Platform (PWA + Member Portal + Chat + Live WebRTC Meetings)
+# Inuwa Membership Group — Community Platform (PWA + Member Portal + Chat + Live WebRTC Meetings)
 
-A full-stack **HTML5 / CSS3 (Glassmorphism) / JavaScript / PHP / MySQL / WebRTC / PWA** community platform preserving Unity Group's emerald-and-gold branding and bilingual (English / Hausa) registration workflow.
+A full-stack **HTML5 / CSS3 (Glassmorphism) / JavaScript / PHP / MySQL / WebRTC / PWA** community platform preserving Inuwa Membership Group's emerald-and-gold branding and bilingual (English / Hausa) registration workflow.
 
 ## Key Features
 1. **Mandatory PWA Installation Gate (`index.html`, `manifest.json`, `sw.js`, `assets/js/pwa.js`)**

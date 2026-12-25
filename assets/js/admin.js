@@ -1,4 +1,4 @@
-/* Unity Group Secure Administrator Dashboard Controller */
+/* Inuwa Membership Group Secure Administrator Dashboard Controller */
 (() => {
   let adminUser = null;
   let activeView = 'overview';
@@ -12,9 +12,9 @@
   const TITLES = {
     overview: ['Administrator Overview', 'Live community statistics, active members & recent activity'],
     members: ['Manage Members', 'Inspect full profiles, search by Name or ID, approve, suspend or reactivate'],
-    inbox: ['Central Member Inbox', 'Private conversations organized by Member Name & Unity Group ID'],
+    inbox: ['Central Member Inbox', 'Private conversations organized by Member Name & Inuwa Membership Group ID'],
     meetings: ['Live Group Video Meetings', 'Create, start, invite all members & moderate Zoom-style video rooms'],
-    announcements: ['Announcements & Notifications', 'Broadcast updates and alerts to the entire Unity Group community'],
+    announcements: ['Announcements & Notifications', 'Broadcast updates and alerts to the entire Inuwa Membership Group community'],
   };
 
   document.addEventListener('DOMContentLoaded', async () => {
@@ -71,7 +71,7 @@
 
     // Quick "Call Entire Group Now" button in topbar
     document.getElementById('btn-quick-call-all').onclick = async () => {
-      const title = prompt('Enter Live Group Meeting Title:', 'Unity Group Live Community Meeting');
+      const title = prompt('Enter Live Group Meeting Title:', 'Inuwa Membership Group Live Community Meeting');
       if (!title) return;
       try {
         const res = await UG.apiPost('api/meetings.php?action=create', {

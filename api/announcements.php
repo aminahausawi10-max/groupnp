@@ -65,7 +65,7 @@ try {
             'ok' => true,
             'id' => $annId,
             'notified_members' => count($members),
-            'message' => 'Announcement published to all Unity Group members.',
+            'message' => 'Announcement published to all Inuwa Membership Group members.',
         ], 201);
     }
 

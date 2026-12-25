@@ -122,8 +122,8 @@ try {
             $pdo,
             $newUserId,
             'system',
-            'Welcome to Unity Group!',
-            "Your permanent Unity Group Member ID is {$memberId}. You now have full access to the member directory, admin messaging, and live group meetings.",
+            'Welcome to Inuwa Membership Group!',
+            "Your permanent Inuwa Membership Group Member ID is {$memberId}. You now have full access to the member directory, admin messaging, and live group meetings.",
             $newUserId
         );
 
@@ -135,7 +135,7 @@ try {
                 (int)$adm['id'],
                 'system',
                 'New Member Registered',
-                "{$fullName} ({$memberId}) joined Unity Group from {$stateOfOrigin}.",
+                "{$fullName} ({$memberId}) joined Inuwa Membership Group from {$stateOfOrigin}.",
                 $newUserId
             );
         }
@@ -149,7 +149,7 @@ try {
 
         jsonResponse([
             'ok' => true,
-            'message' => 'Registration successful! Your unique Unity Group Member ID has been assigned.',
+            'message' => 'Registration successful! Your unique Inuwa Membership Group Member ID has been assigned.',
             'user' => formatUserSelf($userRow),
             'csrf_token' => getCsrfToken(),
         ], 201);
@@ -179,10 +179,10 @@ try {
             jsonError('Invalid credentials. Please check your login ID and password.', 401);
         }
         if ($user['status'] === 'suspended') {
-            jsonError('Your account has been suspended by the administrator. Please contact Unity Group Admin.', 403);
+            jsonError('Your account has been suspended by the administrator. Please contact Inuwa Membership Group Admin.', 403);
         }
         if ($adminOnly && $user['role'] !== 'admin') {
-            jsonError('This portal is restricted to authorized Unity Group Administrators.', 403);
+            jsonError('This portal is restricted to authorized Inuwa Membership Group Administrators.', 403);
         }
 
         setAuthSession((int)$user['id'], $user['role']);

@@ -1,4 +1,4 @@
--- Unity Group Community Platform - PostgreSQL (Neon) Schema
+-- Inuwa Membership Group Community Platform - PostgreSQL (Neon) Schema
 -- Auto-executed when DATABASE_URL / POSTGRES_URL points to PostgreSQL (e.g. Neon on Vercel)
 
 CREATE TABLE IF NOT EXISTS users (

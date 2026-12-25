@@ -1,4 +1,4 @@
--- Unity Group Community Platform - MySQL Database Schema
+-- Inuwa Membership Group Community Platform - MySQL Database Schema
 -- Compatible with MySQL 8.0+ and MariaDB 10.5+
 
 CREATE DATABASE IF NOT EXISTS `unity_group_db`

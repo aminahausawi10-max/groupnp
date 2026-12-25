@@ -42,7 +42,7 @@ self.addEventListener('fetch', (event) => {
   if (url.pathname.includes('/api/') || url.pathname.includes('/uploads/')) {
     event.respondWith(
       fetch(req).catch(() => new Response(
-        JSON.stringify({ ok: false, error: 'You are offline. Please reconnect to access live Unity Group services.' }),
+        JSON.stringify({ ok: false, error: 'You are offline. Please reconnect to access live Inuwa Membership Group services.' }),
         { status: 503, headers: { 'Content-Type': 'application/json' } }
       ))
     );

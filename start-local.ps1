@@ -1,4 +1,4 @@
-# Start Unity Group Community Platform locally on http://localhost:8080
+# Start Inuwa Membership Group Community Platform locally on http://localhost:8080
 $ErrorActionPreference = "Stop"
 $projectDir = Split-Path -Parent $MyInvocation.MyCommand.Path
 
@@ -25,7 +25,7 @@ if (-not $php) {
     Write-Error "PHP executable not found. Please install PHP 8.2+."
 }
 
-Write-Host "Starting Unity Group Portal at http://localhost:8080" -ForegroundColor Green
+Write-Host "Starting Inuwa Membership Group Portal at http://localhost:8080" -ForegroundColor Green
 Write-Host "Admin Portal: http://localhost:8080/admin.html" -ForegroundColor Cyan
 Set-Location $projectDir
 & $php -S localhost:8080
