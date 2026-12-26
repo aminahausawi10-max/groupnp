@@ -1,5 +1,7 @@
-const webpush = require('web-push');
-const { Client } = require('pg');
+import webpush from 'web-push';
+import pg from 'pg';
+
+const { Client } = pg;
 
 const PUBLIC_KEY = process.env.VAPID_PUBLIC_KEY || 'BNJX1QtVY4I9zpQQScWVm1HVRUgBkdZYs1lJXxgZV4KdKDrzLUncwkLdNQc5V6TVX52hKd6xCTGlpQEDkBsjiq4';
 const PRIVATE_KEY = process.env.VAPID_PRIVATE_KEY || 'a7yBEqiyB_pe-9OmP4y76vweY7c65IfBGNgkB8Zf794';
@@ -21,7 +23,7 @@ async function getDb() {
   return client;
 }
 
-module.exports = async (req, res) => {
+export default async function handler(req, res) {
   res.setHeader('Content-Type', 'application/json');
   const action = (req.query && req.query.action) || '';
 
@@ -76,4 +78,4 @@ module.exports = async (req, res) => {
   } finally {
     if (db) await db.end().catch(() => {});
   }
-};
+}

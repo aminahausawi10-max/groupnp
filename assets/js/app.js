@@ -190,7 +190,7 @@
     try {
       if (!('serviceWorker' in navigator) || !('PushManager' in window)) return;
       const reg = await navigator.serviceWorker.ready;
-      const keyRes = await UG.apiGet('api/push.cjs?action=vapid_public_key');
+      const keyRes = await UG.apiGet('api/push.js?action=vapid_public_key');
       if (!keyRes || !keyRes.publicKey) return;
       const padding = '='.repeat((4 - (keyRes.publicKey.length % 4)) % 4);
       const base64 = (keyRes.publicKey + padding).replace(/-/g, '+').replace(/_/g, '/');
@@ -201,7 +201,7 @@
       if (!sub) {
         sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: appServerKey });
       }
-      await UG.apiPost('api/push.cjs?action=subscribe', { user_id: userId, subscription: sub });
+      await UG.apiPost('api/push.js?action=subscribe', { user_id: userId, subscription: sub });
     } catch (e) {}
   }
 
