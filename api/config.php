@@ -37,8 +37,8 @@ define('MAX_VIDEO_BYTES', 50 * 1024 * 1024);    // 50 MB
 define('MAX_DOC_BYTES', 15 * 1024 * 1024);      // 15 MB
 
 // Default seeded administrator account (override via Vercel env vars or change after login!)
-define('DEFAULT_ADMIN_EMAIL', getenv('UG_ADMIN_EMAIL') ?: 'admin@unitygroup.org');
-define('DEFAULT_ADMIN_PASSWORD', getenv('UG_ADMIN_PASSWORD') ?: 'UnityAdmin@2026');
+define('DEFAULT_ADMIN_EMAIL', getenv('UG_ADMIN_EMAIL') ?: 'admin@gmail.com');
+define('DEFAULT_ADMIN_PASSWORD', getenv('UG_ADMIN_PASSWORD') ?: '123456');
 define('DEFAULT_ADMIN_NAME', getenv('UG_ADMIN_NAME') ?: 'Inuwa Membership Group Administrator');
 define('DEFAULT_ADMIN_PHONE', getenv('UG_ADMIN_PHONE') ?: '0800 000 0001');
 
