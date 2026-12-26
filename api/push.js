@@ -6,25 +6,13 @@ const { Client } = pg;
 const PUBLIC_KEY = process.env.VAPID_PUBLIC_KEY || 'BNJX1QtVY4I9zpQQScWVm1HVRUgBkdZYs1lJXxgZV4KdKDrzLUncwkLdNQc5V6TVX52hKd6xCTGlpQEDkBsjiq4';
 const PRIVATE_KEY = process.env.VAPID_PRIVATE_KEY || 'a7yBEqiyB_pe-9OmP4y76vweY7c65IfBGNgkB8Zf794';
 
-webpush.setVapidDetails('mailto:admin@gmail.com', PUBLIC_KEY, PRIVATE_KEY);
-
-async function getDb() {
-  const client = new Client({ connectionString: process.env.DATABASE_URL });
-  await client.connect();
-  await client.query(`
-    CREATE TABLE IF NOT EXISTS push_subscriptions (
-      id SERIAL PRIMARY KEY,
-      user_id INT NOT NULL,
-      endpoint TEXT UNIQUE NOT NULL,
-      subscription_json TEXT NOT NULL,
-      created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-    )
-  `);
-  return client;
-}
-
 export default async function handler(req, res) {
   res.setHeader('Content-Type', 'application/json');
+  try {
+    webpush.setVapidDetails('mailto:admin@gmail.com', PUBLIC_KEY, PRIVATE_KEY);
+  } catch (e) {
+    return res.status(500).json({ ok: false, error: 'VAPID init: ' + e.message });
+  }
   const action = (req.query && req.query.action) || '';
 
   if (req.method === 'GET' && action === 'vapid_public_key') {
