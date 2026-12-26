@@ -122,7 +122,9 @@ try {
             ':sched' => $scheduledAt,
             ':started' => $startNow ? date('Y-m-d H:i:s') : null,
         ]);
-        $meetingId = (int)$pdo->lastInsertId();
+        $idStmt = $pdo->prepare("SELECT id FROM meetings WHERE room_code = :code LIMIT 1");
+        $idStmt->execute([':code' => $roomCode]);
+        $meetingId = (int)$idStmt->fetchColumn();
 
         $invitedCount = 0;
         if ($startNow || !empty($data['notify_all'])) {
