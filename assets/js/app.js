@@ -176,10 +176,33 @@
     switchView('dashboard');
     startBackgroundPolling();
 
-    // Ask notification permission gracefully on first entry
+    // Ask notification permission gracefully on first entry and subscribe to Web Push
     if ('Notification' in window && Notification.permission === 'default') {
-      Notification.requestPermission().catch(() => {});
+      Notification.requestPermission().then((perm) => {
+        if (perm === 'granted') subscribeToWebPush(user.id);
+      }).catch(() => {});
+    } else if ('Notification' in window && Notification.permission === 'granted') {
+      subscribeToWebPush(user.id);
     }
+  }
+
+  async function subscribeToWebPush(userId) {
+    try {
+      if (!('serviceWorker' in navigator) || !('PushManager' in window)) return;
+      const reg = await navigator.serviceWorker.ready;
+      const keyRes = await UG.apiGet('api/push.js?action=vapid_public_key');
+      if (!keyRes || !keyRes.publicKey) return;
+      const padding = '='.repeat((4 - (keyRes.publicKey.length % 4)) % 4);
+      const base64 = (keyRes.publicKey + padding).replace(/-/g, '+').replace(/_/g, '/');
+      const rawData = atob(base64);
+      const appServerKey = new Uint8Array(rawData.length);
+      for (let i = 0; i < rawData.length; i++) appServerKey[i] = rawData.charCodeAt(i);
+      let sub = await reg.pushManager.getSubscription();
+      if (!sub) {
+        sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: appServerKey });
+      }
+      await UG.apiPost('api/push.js?action=subscribe', { user_id: userId, subscription: sub });
+    } catch (e) {}
   }
 
   function renderUserChrome() {

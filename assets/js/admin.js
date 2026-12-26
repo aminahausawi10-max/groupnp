@@ -79,6 +79,7 @@
           start_now: true,
           allow_screen_share: true,
         });
+        UG.apiPost('api/push.js?action=send_call', { title: 'Inuwa Membership Group — Incoming Call', body: `Admin started "${title}". Tap to answer!`, meeting_id: res.meeting?.id }).catch(() => {});
         UG.toast(res.message, 'success');
         await UnityMeeting.join(res.meeting.id, adminUser, { onLeave: () => { loadOverview(); loadMeetings(); } });
       } catch (err) {
