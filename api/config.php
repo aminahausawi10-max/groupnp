@@ -42,12 +42,26 @@ define('DEFAULT_ADMIN_PASSWORD', getenv('UG_ADMIN_PASSWORD') ?: '123456');
 define('DEFAULT_ADMIN_NAME', getenv('UG_ADMIN_NAME') ?: 'Inuwa Membership Group Administrator');
 define('DEFAULT_ADMIN_PHONE', getenv('UG_ADMIN_PHONE') ?: '0800 000 0001');
 
-// WebRTC ICE Servers (STUN included by default; add TURN credentials for strict cellular NATs)
+// WebRTC ICE Servers (STUN + OpenRelay TURN for reliable audio/video across 4G/5G cellular NATs)
 define('WEBRTC_ICE_SERVERS', [
     ['urls' => 'stun:stun.l.google.com:19302'],
     ['urls' => 'stun:stun1.l.google.com:19302'],
-    ['urls' => 'stun:stun2.l.google.com:19302'],
     ['urls' => 'stun:stun.cloudflare.com:3478'],
+    [
+        'urls' => 'turn:openrelay.metered.ca:80',
+        'username' => 'openrelayproject',
+        'credential' => 'openrelayproject',
+    ],
+    [
+        'urls' => 'turn:openrelay.metered.ca:443',
+        'username' => 'openrelayproject',
+        'credential' => 'openrelayproject',
+    ],
+    [
+        'urls' => 'turn:openrelay.metered.ca:443?transport=tcp',
+        'username' => 'openrelayproject',
+        'credential' => 'openrelayproject',
+    ],
 ]);
 
 function isHttpsRequest(): bool
