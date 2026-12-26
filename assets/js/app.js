@@ -764,10 +764,26 @@
     UG.startRingtone();
 
     if ('Notification' in window && Notification.permission === 'granted') {
-      new Notification('Inuwa Membership Group Live Video Meeting', {
-        body: `${call.host_name} started "${call.title}". Tap to join now!`,
+      const notifOpts = {
+        body: `${call.host_name} is calling: "${call.title}". Tap to answer!`,
         icon: 'assets/icons/icon-192.png',
-      });
+        badge: 'assets/icons/icon-192.png',
+        tag: 'inuwa-incoming-call',
+        renotify: true,
+        requireInteraction: true,
+        vibrate: [300, 150, 300, 150, 300],
+        actions: [
+          { action: 'accept', title: 'Answer' },
+          { action: 'decline', title: 'Decline' }
+        ],
+      };
+      if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.ready
+          .then((reg) => reg.showNotification('Inuwa Membership Group — Incoming Call', notifOpts))
+          .catch(() => new Notification('Inuwa Membership Group — Incoming Call', notifOpts));
+      } else {
+        new Notification('Inuwa Membership Group — Incoming Call', notifOpts);
+      }
     }
   }
 
