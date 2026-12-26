@@ -1,7 +1,7 @@
 {
   "id": "/unity-group-pwa",
   "name": "Inuwa Membership Group",
-  "short_name": "Inuwa Membership Group",
+  "short_name": "INUWA",
   "description": "Inuwa Membership Group Membership Registration, Member Directory, Admin Messaging & Live Group Video Meetings.",
   "start_url": "./index.html?source=pwa",
   "scope": "./",
