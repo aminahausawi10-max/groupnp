@@ -2,24 +2,24 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap');
 
 :root {
-  --bg-deep: #061033;
-  --bg-mid: #0b1b4d;
-  --bg-accent: #10276b;
+  --bg-deep: #f8fafc;
+  --bg-mid: #ffffff;
+  --bg-accent: #f1f5f9;
   --gold: #0f8a22;
-  --gold-light: #22c55e;
+  --gold-light: #00145e;
   --emerald: #0f8a22;
-  --emerald-soft: rgba(15, 138, 34, 0.14);
-  --danger: #d61c1c;
-  --danger-soft: rgba(214, 28, 28, 0.16);
-  --info: #38bdf8;
-  --glass-bg: #0a1845;
-  --glass-bg-strong: #071236;
-  --glass-bg-card: #0e2059;
-  --glass-border: rgba(255, 255, 255, 0.11);
-  --glass-border-gold: rgba(34, 197, 94, 0.35);
-  --text-primary: #f4f7f5;
-  --text-secondary: rgba(232, 240, 236, 0.78);
-  --text-muted: rgba(203, 218, 211, 0.56);
+  --emerald-soft: rgba(15, 138, 34, 0.10);
+  --danger: #c90808;
+  --danger-soft: rgba(201, 8, 8, 0.10);
+  --info: #0284c7;
+  --glass-bg: #ffffff;
+  --glass-bg-strong: #ffffff;
+  --glass-bg-card: #ffffff;
+  --glass-border: #e2e8f0;
+  --glass-border-gold: rgba(0, 20, 94, 0.20);
+  --text-primary: #0f172a;
+  --text-secondary: #334155;
+  --text-muted: #64748b;
   --radius-xl: 14px;
   --radius-lg: 10px;
   --radius-md: 8px;
@@ -58,7 +58,7 @@ body::before {
   z-index: -1;
   inset: 0;
   pointer-events: none;
-  background: linear-gradient(180deg, #07133b 0%, #050d29 100%);
+  background: #f8fafc;
 }
 
 a {
